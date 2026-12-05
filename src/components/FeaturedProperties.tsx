@@ -54,11 +54,11 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
   ];
 
   return (
-    <section id="properties" className="py-16 sm:py-20 lg:py-24 bg-white border-y border-[#102B46]/8">
+    <section id="properties" className="py-14 sm:py-20 lg:py-24 bg-white/82 border-y border-[#102B46]/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A46D] mb-2">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#7C5E2B] mb-2">
               {t.featured.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#102B46] leading-tight">
@@ -73,7 +73,7 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
             <button
               type="button"
               onClick={onResetAllFilters}
-              className="self-start lg:self-end inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#102B46] border border-[#102B46]/20 hover:border-[#C5A46D] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="self-start lg:self-end inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#102B46] border border-[#102B46]/20 hover:bg-[#102B46] hover:text-white hover:border-[#102B46] hover:shadow-[0_6px_16px_rgba(16,43,70,0.2)] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{t.featured.resetFilters}</span>
@@ -94,10 +94,10 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => onChangeCategory(tab.id)}
-                className={`px-3.5 py-2 text-xs font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeCategory === tab.id
-                    ? 'bg-[#102B46] text-white'
-                    : 'text-[#252525]/75 hover:text-[#102B46]'
+                    ? 'bg-[#102B46] text-white hover:bg-[#C5A46D] hover:text-[#102B46] hover:shadow-[0_6px_16px_rgba(197,164,109,0.34)]'
+                    : 'text-[#252525]/75 hover:bg-[#102B46]/10 hover:text-[#102B46] hover:shadow-[0_4px_12px_rgba(16,43,70,0.12)]'
                 }`}
               >
                 {tab.label}
@@ -111,10 +111,10 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => onChangeTransaction(tab.id)}
-                className={`px-3 py-2 text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTransaction === tab.id
-                    ? 'bg-[#C5A46D] text-[#102B46] font-semibold'
-                    : 'text-[#252525]/75 hover:text-[#102B46]'
+                    ? 'bg-[#C5A46D] text-[#102B46] font-semibold hover:bg-[#102B46] hover:text-white hover:shadow-[0_6px_16px_rgba(16,43,70,0.22)]'
+                    : 'text-[#252525]/75 hover:bg-[#C5A46D]/25 hover:text-[#102B46] hover:shadow-[0_4px_12px_rgba(197,164,109,0.22)]'
                 }`}
               >
                 {tab.label}
@@ -139,15 +139,15 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[#102B46] text-white hover:bg-[#193d61] transition-colors duration-200 whitespace-nowrap shrink-0"
+                className="group/btn inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[#102B46] text-white hover:bg-[#C5A46D] hover:text-[#102B46] hover:shadow-[0_10px_24px_rgba(197,164,109,0.38)] transition-all duration-200 whitespace-nowrap shrink-0"
               >
-                <MessageCircle className="w-4 h-4 text-[#C5A46D]" />
+                <MessageCircle className="w-4 h-4 text-[#C5A46D] group-hover/btn:text-[#102B46] transition-colors duration-200" />
                 <span>{t.featured.requestCustomWhatsapp}</span>
               </a>
               <button
                 type="button"
                 onClick={onResetAllFilters}
-                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-white transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-[#102B46] hover:text-white hover:border-[#102B46] hover:shadow-[0_8px_20px_rgba(16,43,70,0.2)] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.featured.resetFilters}
               </button>
@@ -178,6 +178,8 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                   <div className="aspect-[4/3] w-full overflow-hidden bg-[#102B46]/10">
                     <ArchitecturalVisual
                       src={item.image}
+                      webpSrc={item.webpSrc}
+                      avifSrc={item.avifSrc}
                       svgVariant={item.svgVariant}
                       alt={`${title} - ${demoLabel}`}
                       title={title}
@@ -185,10 +187,10 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                     />
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between min-w-0">
                     <div>
                       {/* Quiet 1-line unboxed kicker — no pill sandwich */}
-                      <p className="text-[11px] font-semibold tracking-wider uppercase text-[#8A6D3B] mb-2">
+                      <p className="text-[11px] font-semibold tracking-wider uppercase text-[#7C5E2B] mb-2">
                         {demoLabel} <span aria-hidden="true">·</span> {categoryLabel}
                       </p>
 
@@ -221,11 +223,11 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                       </div>
                     </div>
 
-                    <div className="mt-5 grid grid-cols-2 gap-2.5">
+                    <div className="mt-5 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5">
                       <button
                         type="button"
                         onClick={() => onOpenDetails(item)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold border border-[#102B46] text-[#102B46] hover:bg-[#102B46] hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold border border-[#102B46] text-[#102B46] hover:bg-[#102B46] hover:text-white hover:shadow-[0_8px_20px_rgba(16,43,70,0.22)] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>{t.featured.viewDetails}</span>
@@ -235,7 +237,7 @@ export const FeaturedProperties: React.FC<FeaturedPropertiesProps> = ({
                         href={waHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200 whitespace-nowrap shrink-0"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#102B46] hover:text-white hover:shadow-[0_8px_20px_rgba(16,43,70,0.22)] transition-all duration-200 whitespace-nowrap shrink-0"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>{t.featured.whatsappInquiry}</span>

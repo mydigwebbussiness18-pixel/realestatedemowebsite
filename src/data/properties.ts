@@ -12,6 +12,8 @@ export interface PropertyCategoryItem {
   subtitleEn: string;
   subtitleGu: string;
   image?: string;
+  webpSrc?: string;
+  avifSrc?: string;
   svgVariant?: 'shop' | 'commercial-land';
   intent: InquiryIntent;
 }
@@ -40,6 +42,8 @@ export interface DemoPropertyItem {
   highlightsEn: string[];
   highlightsGu: string[];
   image?: string;
+  webpSrc?: string;
+  avifSrc?: string;
   svgVariant?: 'shop' | 'commercial-land';
   intent: InquiryIntent;
 }

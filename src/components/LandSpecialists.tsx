@@ -54,11 +54,11 @@ export const LandSpecialists: React.FC<LandSpecialistsProps> = ({ lang, t }) => 
   };
 
   return (
-    <section id="land-plots" className="py-16 sm:py-20 lg:py-24 bg-[#102B46] text-white">
+    <section id="land-plots" className="py-14 sm:py-20 lg:py-24 bg-[#102B46]/82 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Asymmetric Split: Editorial Thesis + Dual Aerial Visuals */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between">
+          <div className="lg:col-span-6 flex flex-col justify-between min-w-0">
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#C5A46D] mb-2">
                 {t.landSection.eyebrow}
@@ -81,7 +81,7 @@ export const LandSpecialists: React.FC<LandSpecialistsProps> = ({ lang, t }) => 
               <button
                 type="button"
                 onClick={scrollToForm}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#E8D2A6] hover:text-[#0B1E33] hover:shadow-[0_10px_28px_rgba(229,207,166,0.45)] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{t.landSection.ctaEnquire}</span>
                 <ArrowDownRight className="w-4 h-4" />
@@ -95,6 +95,7 @@ export const LandSpecialists: React.FC<LandSpecialistsProps> = ({ lang, t }) => 
                 src={BUSINESS_CONFIG.images.aerialLandPlots}
                 alt="Aerial view of demarcated residential development plots (Illustrative)"
                 title="Residential Plots"
+                className="animate-float-land-a"
               />
             </div>
             <div className="aspect-[4/3] sm:aspect-auto sm:h-full min-h-[240px] overflow-hidden border border-white/15 bg-white/5">
@@ -102,6 +103,7 @@ export const LandSpecialists: React.FC<LandSpecialistsProps> = ({ lang, t }) => 
                 src={BUSINESS_CONFIG.images.agriculturalLand}
                 alt="Aerial landscape view of open agricultural and investment land parcel (Illustrative)"
                 title="Agricultural & Investment Land"
+                className="animate-float-land-b"
               />
             </div>
           </div>
@@ -155,7 +157,7 @@ export const LandSpecialists: React.FC<LandSpecialistsProps> = ({ lang, t }) => 
                     href={preparedWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#102B46] hover:text-white hover:shadow-[0_8px_22px_rgba(16,43,70,0.24)] transition-all duration-200"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{t.landSection.form.openWhatsappAgain}</span>
@@ -163,7 +165,7 @@ export const LandSpecialists: React.FC<LandSpecialistsProps> = ({ lang, t }) => 
                   <button
                     type="button"
                     onClick={() => setPreparedWhatsappUrl(null)}
-                    className="px-4 py-2.5 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-white transition-colors duration-200 cursor-pointer"
+                    className="px-4 py-2.5 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-[#102B46] hover:text-white hover:border-[#102B46] hover:shadow-[0_6px_16px_rgba(16,43,70,0.2)] transition-all duration-200 cursor-pointer"
                   >
                     {t.landSection.form.newInquiry}
                   </button>
@@ -296,9 +298,9 @@ export const LandSpecialists: React.FC<LandSpecialistsProps> = ({ lang, t }) => 
 
                 <button
                   type="submit"
-                  className="w-full h-12 inline-flex items-center justify-center gap-2 bg-[#102B46] hover:bg-[#193d61] text-white text-sm font-semibold transition-colors duration-200 cursor-pointer"
+                  className="group w-full h-12 inline-flex items-center justify-center gap-2 bg-[#102B46] hover:bg-[#C5A46D] text-white hover:text-[#102B46] hover:shadow-[0_10px_24px_rgba(197,164,109,0.38)] text-sm font-semibold transition-all duration-200 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#C5A46D]" />
+                  <MessageCircle className="w-4 h-4 text-[#C5A46D] group-hover:text-[#102B46] transition-colors duration-200" />
                   <span>{t.landSection.form.submitBtn}</span>
                 </button>
 

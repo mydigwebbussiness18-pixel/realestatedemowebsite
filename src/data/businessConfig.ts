@@ -11,14 +11,48 @@ export type InquiryIntent =
   | 'sell'
   | 'rent';
 
+/**
+ * Centralized theme tokens and layout switches.
+ * Edit values here to customize colors, fonts, logo crest, and visible sections across the site.
+ */
+export const SITE_CUSTOMIZATION = {
+  colors: {
+    navy: '#102B46',
+    gold: '#C5A46D',
+    goldAccessible: '#7C5E2B',
+    ivory: '#F6F4EF',
+    charcoal: '#252525',
+  },
+  fonts: {
+    display: '"Cormorant Garamond", "Noto Sans Gujarati", Georgia, serif',
+    body: '"Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif',
+  },
+  showBrandCrest: true,
+  sections: {
+    officeShowcase: true,
+    propertyCategories: true,
+    featuredProperties: true,
+    landSpecialists: true,
+    whyChoose: true,
+    aboutUs: true,
+    googleReviews: true,
+    contact: true,
+    floatingWhatsApp: true,
+  },
+} as const;
+
 export const BUSINESS_CONFIG = {
   brandName: 'RAJ REAL ESTATE',
+  founderName: 'Jagdishsinh Vaghela',
   gujaratiTagline: 'ગાંધીનગરનું જૂનું અને જાણીતું વિશ્વસનીય નામ',
   englishTagline: 'Your Trusted Real Estate Partner in Gandhinagar',
   primaryPhoneDisplay: '93284 01717',
   primaryPhoneHref: 'tel:+919328401717',
   secondaryPhoneDisplay: '097251 52599',
   secondaryPhoneHref: 'tel:+919725152599',
+  founderPhoneDisplay: '+91 97251 52599',
+  founderPhoneHref: 'tel:+919725152599',
+  founderWhatsappE164: '919725152599',
   whatsappNumberE164: '919328401717',
   address:
     '5, Sarthak Era, Surya Road, Near Pramukh Horizon, Sargasan, Gandhinagar, Gujarat 382419, India.',
@@ -33,7 +67,7 @@ export const BUSINESS_CONFIG = {
     mapsEmbedQuery:
       'https://maps.google.com/maps?q=Sarthak%20Era%20Sargasan%20Gandhinagar%20Gujarat%20382419&t=&z=15&ie=UTF8&iwloc=&output=embed',
   },
-  // Replace any generated image path below with actual company photography when available
+  // Replace any generated or WebP/AVIF path below with actual company photography when available
   images: {
     heroVilla: '/src/assets/images/hero_luxury_villa_1796506850746.jpg',
     apartmentInterior: '/src/assets/images/luxury_apartment_interior_1796506850730.jpg',
@@ -41,14 +75,18 @@ export const BUSINESS_CONFIG = {
     commercialOffice: '/src/assets/images/commercial_office_showroom_1796506851122.jpg',
     aerialLandPlots: '/src/assets/images/aerial_land_plots_1796506851623.jpg',
     agriculturalLand: '/src/assets/images/agricultural_investment_land_1796506851764.jpg',
+    officePhoto: '/assets/aistudio/image_6361947e.png',
   },
 } as const;
 
-export function buildWhatsAppUrl(customMessage?: string): string {
+export function buildWhatsAppUrl(
+  customMessage?: string,
+  phoneE164: string = BUSINESS_CONFIG.whatsappNumberE164
+): string {
   const message =
     customMessage ||
     'Hello RAJ REAL ESTATE, I am interested in your property services. Please share more details.';
-  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumberE164}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${phoneE164}?text=${encodeURIComponent(message)}`;
 }
 
 export function getIntentWhatsAppMessage(intent: InquiryIntent, subject?: string): string {

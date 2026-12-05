@@ -97,6 +97,11 @@ export interface TranslationContent {
     heading: string;
     tagline: string;
     paragraphs: string[];
+    officePhotoTitle: string;
+    officePhotoCaption: string;
+    founderLabel: string;
+    founderName: string;
+    callFounderBtn: string;
     servicesTitle: string;
     residentialLabel: string;
     commercialLabel: string;
@@ -330,6 +335,11 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         'We believe every property decision deserves patience, transparent communication, and thorough local understanding—whether you are purchasing a family residence, leasing a commercial showroom, or buying and selling land.',
         'ગાંધીનગર અને સરગાસણ વિસ્તારમાં રહેણાંક મકાનો, ફ્લેટ્સ, બંગલા, કોમર્શિયલ દુકાનો, ઓફિસો તથા જમીન અને પ્લોટના ખરીદ-વેચાણ અને ભાડાની સેવાઓ માટે અમે વિશ્વાસપૂર્વક માર્ગદર્શન આપીએ છીએ.',
       ],
+      officePhotoTitle: 'RAJ REAL ESTATE Office · Sargasan',
+      officePhotoCaption: '5, Sarthak Era, Surya Road, Near Pramukh Horizon, Sargasan, Gandhinagar.',
+      founderLabel: 'Founder',
+      founderName: 'Jagdishsinh Vaghela',
+      callFounderBtn: 'Call +91 97251 52599',
       servicesTitle: 'Complete Spectrum of Property Services',
       residentialLabel: 'Residential',
       commercialLabel: 'Commercial',
@@ -595,6 +605,11 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         'અમે માનીએ છીએ કે દરેક પ્રોપર્ટી નિર્ણયમાં સ્પષ્ટતા, ધીરજ અને સ્થાનિક બજારની સાચી સમજ જરૂરી છે—પછી તે પરિવાર માટેનું ઘર હોય, વ્યવસાય માટેનો શોરૂમ હોય કે જમીનમાં રોકાણ હોય.',
         'ગાંધીનગરના રહેણાંક, કોમર્શિયલ અને પ્લોટ-જમીન ક્ષેત્રે સાચી સલાહ અને વ્યવહારુ સહકાર માટે અમારો સંપર્ક કરી શકો છો.',
       ],
+      officePhotoTitle: 'RAJ REAL ESTATE ઓફિસ · સરગાસણ',
+      officePhotoCaption: '૫, સાર્થક એરા, સૂર્યા રોડ, પ્રમુખ હોરાઇઝન પાસે, સરગાસણ, ગાંધીનગર.',
+      founderLabel: 'સ્થાપક',
+      founderName: 'જગદીશસિંહ વાઘેલા',
+      callFounderBtn: 'કૉલ કરો +91 97251 52599',
       servicesTitle: 'અમારી સંપૂર્ણ પ્રોપર્ટી સેવાઓ',
       residentialLabel: 'રહેણાંક',
       commercialLabel: 'કોમર્શિયલ',

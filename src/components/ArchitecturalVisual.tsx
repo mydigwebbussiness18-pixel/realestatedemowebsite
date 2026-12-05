@@ -3,6 +3,8 @@ import { Building2 } from 'lucide-react';
 
 interface ArchitecturalVisualProps {
   src?: string;
+  webpSrc?: string;
+  avifSrc?: string;
   svgVariant?: 'shop' | 'commercial-land';
   alt: string;
   title: string;
@@ -12,6 +14,8 @@ interface ArchitecturalVisualProps {
 
 export const ArchitecturalVisual: React.FC<ArchitecturalVisualProps> = ({
   src,
+  webpSrc,
+  avifSrc,
   svgVariant,
   alt,
   title,
@@ -166,13 +170,19 @@ export const ArchitecturalVisual: React.FC<ArchitecturalVisualProps> = ({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      loading={eager ? 'eager' : 'lazy'}
-      onError={() => setImgError(true)}
-      className={`w-full h-full object-cover ${className}`}
-    />
+    <picture className="block w-full h-full">
+      {avifSrc && <source srcSet={avifSrc} type="image/avif" />}
+      {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+      <img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding={eager ? 'sync' : 'async'}
+        fetchPriority={eager ? 'high' : 'auto'}
+        onError={() => setImgError(true)}
+        className={`w-full h-full object-cover ${className}`}
+      />
+    </picture>
   );
 };

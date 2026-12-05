@@ -57,10 +57,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20 lg:py-24 bg-[#F6F4EF] border-t border-[#102B46]/10">
+    <section id="contact" className="py-14 sm:py-20 lg:py-24 bg-[#F6F4EF]/78 border-t border-[#102B46]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A46D] mb-2">
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#7C5E2B] mb-2">
             {t.contact.eyebrow}
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#102B46]">
@@ -73,10 +73,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left Column: Direct Office Contacts + Map */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div className="bg-white border border-[#102B46]/12 p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6 min-w-0">
+            <div className="bg-white border border-[#102B46]/12 p-5 sm:p-8 space-y-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#8A6D3B] mb-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#7C5E2B] mb-1">
                   {t.contact.primaryPhoneLabel}
                 </p>
                 <a
@@ -114,9 +114,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
               <div className="pt-5 border-t border-[#102B46]/10 flex flex-wrap gap-3">
                 <a
                   href={BUSINESS_CONFIG.primaryPhoneHref}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold bg-[#102B46] text-white hover:bg-[#193d61] transition-colors duration-200 whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold bg-[#102B46] text-white hover:bg-[#C5A46D] hover:text-[#102B46] hover:shadow-[0_10px_24px_rgba(197,164,109,0.38)] transition-all duration-200 whitespace-nowrap shrink-0"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  <Phone className="w-3.5 h-3.5 text-[#C5A46D] group-hover:text-[#102B46] transition-colors duration-200" />
                   <span>{t.contact.callNow}</span>
                 </a>
 
@@ -124,7 +124,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#102B46] hover:text-white hover:shadow-[0_10px_24px_rgba(16,43,70,0.24)] transition-all duration-200 whitespace-nowrap shrink-0"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>{t.contact.whatsappUs}</span>
@@ -134,7 +134,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
                   href={BUSINESS_CONFIG.googleBusinessProfile.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:border-[#C5A46D] transition-colors duration-200 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-[#102B46] hover:text-white hover:border-[#102B46] hover:shadow-[0_8px_22px_rgba(16,43,70,0.2)] transition-all duration-200 whitespace-nowrap shrink-0"
                 >
                   <span>{t.contact.directionsBtn}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -154,7 +154,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
           </div>
 
           {/* Right Column: Validated Inquiry Form */}
-          <div className="lg:col-span-7 bg-white border border-[#102B46]/12 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-white border border-[#102B46]/12 p-5 sm:p-8 lg:p-10 flex flex-col justify-between min-w-0">
             <div>
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#102B46]">
                 {t.contact.formTitle}
@@ -181,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
                       href={preparedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200"
+                      className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#102B46] hover:text-white hover:shadow-[0_10px_24px_rgba(16,43,70,0.24)] transition-all duration-200"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>{t.contact.whatsappUs}</span>
@@ -189,7 +189,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
                     <button
                       type="button"
                       onClick={() => setPreparedUrl(null)}
-                      className="px-5 py-3 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-white transition-colors duration-200 cursor-pointer"
+                      className="px-5 py-3 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-[#102B46] hover:text-white hover:border-[#102B46] hover:shadow-[0_8px_20px_rgba(16,43,70,0.2)] transition-all duration-200 cursor-pointer"
                     >
                       {t.contact.sendAnother}
                     </button>
@@ -285,9 +285,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, t }) => {
 
                   <button
                     type="submit"
-                    className="w-full h-12 inline-flex items-center justify-center gap-2 bg-[#102B46] hover:bg-[#193d61] text-white text-sm font-semibold transition-colors duration-200 cursor-pointer"
+                    className="group w-full h-12 inline-flex items-center justify-center gap-2 bg-[#102B46] hover:bg-[#C5A46D] text-white hover:text-[#102B46] hover:shadow-[0_10px_24px_rgba(197,164,109,0.38)] text-sm font-semibold transition-all duration-200 cursor-pointer"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#C5A46D]" />
+                    <MessageCircle className="w-4 h-4 text-[#C5A46D] group-hover:text-[#102B46] transition-colors duration-200" />
                     <span>{t.contact.submitBtn}</span>
                   </button>
                 </form>

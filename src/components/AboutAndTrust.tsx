@@ -1,6 +1,6 @@
 import React from 'react';
 import { Star, ExternalLink } from 'lucide-react';
-import { BUSINESS_CONFIG } from '../data/businessConfig';
+import { BUSINESS_CONFIG, SITE_CUSTOMIZATION } from '../data/businessConfig';
 import type { TranslationContent } from '../data/translations';
 
 interface AboutAndTrustProps {
@@ -11,10 +11,11 @@ export const AboutAndTrust: React.FC<AboutAndTrustProps> = ({ t }) => {
   return (
     <>
       {/* Why Choose RAJ REAL ESTATE */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-[#F6F4EF]">
+      {SITE_CUSTOMIZATION.sections.whyChoose && (
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#F6F4EF]/78">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A46D] mb-2">
+          <div className="max-w-2xl mb-10 sm:mb-12">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#7C5E2B] mb-2">
               {t.whyChoose.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#102B46] leading-tight">
@@ -29,7 +30,7 @@ export const AboutAndTrust: React.FC<AboutAndTrustProps> = ({ t }) => {
             {t.whyChoose.pillars.map((pillar) => (
               <div key={pillar.number} className="bg-white p-7 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <span className="font-serif text-2xl font-semibold text-[#C5A46D] tabular-nums">
+                  <span className="font-serif text-2xl font-semibold text-[#7C5E2B] tabular-nums">
                     {pillar.number}.
                   </span>
                   <h3 className="mt-3 font-serif text-xl sm:text-2xl font-semibold text-[#102B46]">
@@ -44,19 +45,22 @@ export const AboutAndTrust: React.FC<AboutAndTrustProps> = ({ t }) => {
           </div>
         </div>
       </section>
+      )}
 
       {/* About Us & Complete Services */}
-      <section id="about" className="py-16 sm:py-20 lg:py-24 bg-white border-t border-[#102B46]/8">
+      {(SITE_CUSTOMIZATION.sections.aboutUs || SITE_CUSTOMIZATION.sections.googleReviews) && (
+      <section id="about" className="py-14 sm:py-20 lg:py-24 bg-white/82 border-t border-[#102B46]/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {SITE_CUSTOMIZATION.sections.aboutUs && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A46D] mb-2">
+            <div className="lg:col-span-6 min-w-0">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#7C5E2B] mb-2">
                 {t.about.eyebrow}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#102B46]">
                 {t.about.heading}
               </h2>
-              <p className="mt-2 text-lg sm:text-xl font-medium text-[#8A6D3B]">
+              <p className="mt-2 text-lg sm:text-xl font-medium text-[#7C5E2B]">
                 {t.about.tagline}
               </p>
 
@@ -131,9 +135,11 @@ export const AboutAndTrust: React.FC<AboutAndTrustProps> = ({ t }) => {
               </div>
             </div>
           </div>
+          )}
 
           {/* Google Business Profile Proof Block (Strictly supplied 4.9/5 & 18 Reviews, no invented quotes) */}
-          <div className="mt-14 bg-[#102B46] text-white p-8 sm:p-10 lg:p-12 border border-[#102B46]">
+          {SITE_CUSTOMIZATION.sections.googleReviews && (
+          <div className="mt-12 sm:mt-14 bg-[#102B46] text-white p-6 sm:p-10 lg:p-12 border border-[#102B46]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5">
                 <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A46D] mb-2">
@@ -183,7 +189,7 @@ export const AboutAndTrust: React.FC<AboutAndTrustProps> = ({ t }) => {
                   href={BUSINESS_CONFIG.googleBusinessProfile.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs sm:text-sm font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs sm:text-sm font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#E8D2A6] hover:text-[#0B1E33] hover:shadow-[0_10px_28px_rgba(229,207,166,0.45)] transition-all duration-200 whitespace-nowrap shrink-0"
                 >
                   <span>{t.reviews.ctaProfile}</span>
                   <ExternalLink className="w-4 h-4" />
@@ -191,8 +197,10 @@ export const AboutAndTrust: React.FC<AboutAndTrustProps> = ({ t }) => {
               </div>
             </div>
           </div>
+          )}
         </div>
       </section>
+      )}
     </>
   );
 };

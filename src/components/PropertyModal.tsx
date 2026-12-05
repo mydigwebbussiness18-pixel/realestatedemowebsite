@@ -54,7 +54,7 @@ export const PropertyDetailsModal: React.FC<PropertyDetailsModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="property-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102B46]/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102B46]/85"
       onClick={onClose}
     >
       <div
@@ -65,7 +65,7 @@ export const PropertyDetailsModal: React.FC<PropertyDetailsModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label={t.modal.close}
-          className="absolute top-3 right-3 z-10 w-10 h-10 bg-white/95 text-[#102B46] hover:bg-[#C5A46D] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+          className="absolute top-3 right-3 z-10 w-10 h-10 bg-white/95 text-[#102B46] hover:bg-[#C5A46D] hover:text-[#102B46] hover:shadow-[0_8px_20px_rgba(16,43,70,0.24)] flex items-center justify-center transition-all duration-200 cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -73,6 +73,8 @@ export const PropertyDetailsModal: React.FC<PropertyDetailsModalProps> = ({
         <div className="aspect-[16/9] w-full bg-[#102B46]/10 overflow-hidden">
           <ArchitecturalVisual
             src={property.image}
+            webpSrc={property.webpSrc}
+            avifSrc={property.avifSrc}
             svgVariant={property.svgVariant}
             alt={title}
             title={title}
@@ -144,7 +146,7 @@ export const PropertyDetailsModal: React.FC<PropertyDetailsModalProps> = ({
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#102B46] hover:text-white hover:shadow-[0_10px_24px_rgba(16,43,70,0.26)] transition-all duration-200 whitespace-nowrap shrink-0"
             >
               <MessageCircle className="w-4 h-4" />
               <span>{t.modal.inquireWhatsapp}</span>
@@ -152,9 +154,9 @@ export const PropertyDetailsModal: React.FC<PropertyDetailsModalProps> = ({
 
             <a
               href={BUSINESS_CONFIG.primaryPhoneHref}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-[#102B46] text-white hover:bg-[#193d61] transition-colors duration-200 whitespace-nowrap shrink-0"
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-[#102B46] text-white hover:bg-[#C5A46D] hover:text-[#102B46] hover:shadow-[0_10px_24px_rgba(197,164,109,0.38)] transition-all duration-200 whitespace-nowrap shrink-0"
             >
-              <Phone className="w-4 h-4 text-[#C5A46D]" />
+              <Phone className="w-4 h-4 text-[#C5A46D] group-hover:text-[#102B46] transition-colors duration-200" />
               <span>{t.modal.callOffice}</span>
             </a>
           </div>
@@ -223,7 +225,7 @@ export const SellPropertyModal: React.FC<SellPropertyModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="sell-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102B46]/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102B46]/85"
       onClick={onClose}
     >
       <div
@@ -234,7 +236,7 @@ export const SellPropertyModal: React.FC<SellPropertyModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 w-9 h-9 text-[#102B46] hover:bg-[#F6F4EF] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+          className="absolute top-4 right-4 w-9 h-9 text-[#102B46] hover:bg-[#C5A46D] hover:text-[#102B46] hover:shadow-[0_6px_16px_rgba(16,43,70,0.2)] flex items-center justify-center transition-all duration-200 cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -263,7 +265,7 @@ export const SellPropertyModal: React.FC<SellPropertyModalProps> = ({
                 href={preparedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold bg-[#C5A46D] text-[#102B46]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#102B46] hover:text-white hover:shadow-[0_8px_22px_rgba(16,43,70,0.24)] transition-all duration-200"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{lang === 'gu' ? 'WhatsApp ખોલો' : 'Open WhatsApp Chat'}</span>
@@ -271,7 +273,7 @@ export const SellPropertyModal: React.FC<SellPropertyModalProps> = ({
               <button
                 type="button"
                 onClick={() => setPreparedUrl(null)}
-                className="px-4 py-2.5 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] cursor-pointer"
+                className="px-4 py-2.5 text-xs font-semibold border border-[#102B46]/25 text-[#102B46] hover:bg-[#102B46] hover:text-white hover:border-[#102B46] hover:shadow-[0_6px_16px_rgba(16,43,70,0.2)] transition-all duration-200 cursor-pointer"
               >
                 {lang === 'gu' ? 'ફરી લખો' : 'Edit Details'}
               </button>
@@ -367,9 +369,9 @@ export const SellPropertyModal: React.FC<SellPropertyModalProps> = ({
 
             <button
               type="submit"
-              className="w-full h-12 inline-flex items-center justify-center gap-2 bg-[#102B46] hover:bg-[#193d61] text-white text-sm font-semibold transition-colors duration-200 cursor-pointer"
+              className="group w-full h-12 inline-flex items-center justify-center gap-2 bg-[#102B46] hover:bg-[#C5A46D] text-white hover:text-[#102B46] hover:shadow-[0_10px_24px_rgba(197,164,109,0.38)] text-sm font-semibold transition-all duration-200 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 text-[#C5A46D]" />
+              <MessageCircle className="w-4 h-4 text-[#C5A46D] group-hover:text-[#102B46] transition-colors duration-200" />
               <span>
                 {lang === 'gu'
                   ? 'WhatsApp પર વેચાણ વિગતો મોકલો'

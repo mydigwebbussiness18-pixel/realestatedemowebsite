@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { type Language } from './data/businessConfig';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { SITE_CUSTOMIZATION, type Language } from './data/businessConfig';
 import { TRANSLATIONS } from './data/translations';
 import {
   DEMO_PROPERTIES,
@@ -9,15 +9,49 @@ import {
   type TransactionMode,
 } from './data/properties';
 import { Navbar } from './components/Navbar';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Hero, type HeroSearchCriteria } from './components/Hero';
-import { PropertyCategories } from './components/PropertyCategories';
-import { FeaturedProperties } from './components/FeaturedProperties';
-import { LandSpecialists } from './components/LandSpecialists';
-import { AboutAndTrust } from './components/AboutAndTrust';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
+import { OfficeShowcaseBanner } from './components/OfficeShowcaseBanner';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { PropertyDetailsModal, SellPropertyModal } from './components/PropertyModal';
+import { Reveal } from './components/Reveal';
+
+// Code-split 3D WebGL background and below-the-fold sections/modals for faster initial FCP / LCP
+const LuxuryBackground3D = lazy(() =>
+  import('./components/LuxuryBackground3D').then((m) => ({ default: m.LuxuryBackground3D }))
+);
+const PropertyCategories = lazy(() =>
+  import('./components/PropertyCategories').then((m) => ({ default: m.PropertyCategories }))
+);
+const FeaturedProperties = lazy(() =>
+  import('./components/FeaturedProperties').then((m) => ({ default: m.FeaturedProperties }))
+);
+const LandSpecialists = lazy(() =>
+  import('./components/LandSpecialists').then((m) => ({ default: m.LandSpecialists }))
+);
+const AboutAndTrust = lazy(() =>
+  import('./components/AboutAndTrust').then((m) => ({ default: m.AboutAndTrust }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((m) => ({ default: m.Footer }))
+);
+const PropertyDetailsModal = lazy(() =>
+  import('./components/PropertyModal').then((m) => ({ default: m.PropertyDetailsModal }))
+);
+const SellPropertyModal = lazy(() =>
+  import('./components/PropertyModal').then((m) => ({ default: m.SellPropertyModal }))
+);
+
+function SectionPlaceholder({ dark = false }: { dark?: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`w-full min-h-[260px] ${dark ? 'bg-[#102B46]' : 'bg-[#F6F4EF]'}`}
+    />
+  );
+}
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
@@ -28,6 +62,19 @@ export default function App() {
   const [sellModalOpen, setSellModalOpen] = useState(false);
 
   const t = TRANSLATIONS[lang];
+
+  // Sync centralized SITE_CUSTOMIZATION tokens into root CSS custom properties
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--brand-navy', SITE_CUSTOMIZATION.colors.navy);
+    root.style.setProperty('--brand-gold', SITE_CUSTOMIZATION.colors.gold);
+    root.style.setProperty(
+      '--brand-gold-accessible',
+      SITE_CUSTOMIZATION.colors.goldAccessible
+    );
+    root.style.setProperty('--brand-ivory', SITE_CUSTOMIZATION.colors.ivory);
+    root.style.setProperty('--brand-charcoal', SITE_CUSTOMIZATION.colors.charcoal);
+  }, []);
 
   const handleToggleLang = (nextLang: Language) => {
     setLang(nextLang);
@@ -141,7 +188,20 @@ export default function App() {
   }, [searchCriteria]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F4EF] text-[#252525]">
+    <div className="min-h-screen flex flex-col bg-[#F6F4EF] text-[#252525] overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#C5A46D] focus:text-[#102B46] focus:text-xs focus:font-semibold"
+      >
+        {lang === 'gu' ? 'મુખ્ય સામગ્રી પર જાઓ' : 'Skip to main content'}
+      </a>
+
+      <Suspense fallback={null}>
+        <LuxuryBackground3D />
+      </Suspense>
+
+      <ScrollProgressBar />
+
       <Navbar
         lang={lang}
         onToggleLang={handleToggleLang}
@@ -149,7 +209,7 @@ export default function App() {
         onSelectCategoryNav={handleSelectCategoryNav}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="relative z-10 flex-1">
         <Hero
           lang={lang}
           onToggleLang={handleToggleLang}
@@ -158,58 +218,104 @@ export default function App() {
           onOpenSellModal={() => setSellModalOpen(true)}
         />
 
-        <PropertyCategories
-          lang={lang}
-          t={t}
-          onSelectCategory={handleSelectCategoryCard}
-        />
+        {SITE_CUSTOMIZATION.sections.officeShowcase && (
+          <OfficeShowcaseBanner lang={lang} t={t} />
+        )}
 
-        <FeaturedProperties
-          lang={lang}
-          t={t}
-          properties={filteredProperties}
-          activeCategory={activeCategory}
-          activeTransaction={activeTransaction}
-          activeTypeLabel={activeTypeLabel}
-          onChangeCategory={(cat) => {
-            setActiveCategory(cat);
-            setSearchCriteria(null);
-          }}
-          onChangeTransaction={(tx) => {
-            setActiveTransaction(tx);
-          }}
-          onResetAllFilters={handleResetFilters}
-          onOpenDetails={(prop) => setSelectedProperty(prop)}
-        />
+        {SITE_CUSTOMIZATION.sections.propertyCategories && (
+          <Suspense fallback={<SectionPlaceholder />}>
+            <Reveal>
+              <PropertyCategories
+                lang={lang}
+                t={t}
+                onSelectCategory={handleSelectCategoryCard}
+              />
+            </Reveal>
+          </Suspense>
+        )}
 
-        <LandSpecialists lang={lang} t={t} />
+        {SITE_CUSTOMIZATION.sections.featuredProperties && (
+          <Suspense fallback={<SectionPlaceholder />}>
+            <Reveal>
+              <FeaturedProperties
+                lang={lang}
+                t={t}
+                properties={filteredProperties}
+                activeCategory={activeCategory}
+                activeTransaction={activeTransaction}
+                activeTypeLabel={activeTypeLabel}
+                onChangeCategory={(cat) => {
+                  setActiveCategory(cat);
+                  setSearchCriteria(null);
+                }}
+                onChangeTransaction={(tx) => {
+                  setActiveTransaction(tx);
+                }}
+                onResetAllFilters={handleResetFilters}
+                onOpenDetails={(prop) => setSelectedProperty(prop)}
+              />
+            </Reveal>
+          </Suspense>
+        )}
 
-        <AboutAndTrust t={t} />
+        {SITE_CUSTOMIZATION.sections.landSpecialists && (
+          <Suspense fallback={<SectionPlaceholder dark />}>
+            <Reveal>
+              <LandSpecialists lang={lang} t={t} />
+            </Reveal>
+          </Suspense>
+        )}
 
-        <ContactSection lang={lang} t={t} />
+        <Suspense fallback={<SectionPlaceholder />}>
+          <Reveal>
+            <AboutAndTrust t={t} />
+          </Reveal>
+        </Suspense>
+
+        {SITE_CUSTOMIZATION.sections.contact && (
+          <Suspense fallback={<SectionPlaceholder />}>
+            <Reveal>
+              <ContactSection lang={lang} t={t} />
+            </Reveal>
+          </Suspense>
+        )}
       </main>
 
-      <Footer
-        lang={lang}
-        onToggleLang={handleToggleLang}
-        t={t}
-        onSelectCategoryNav={handleSelectCategoryNav}
-      />
+      <div className="relative z-10">
+        <Suspense fallback={<SectionPlaceholder dark />}>
+          <Footer
+            lang={lang}
+            onToggleLang={handleToggleLang}
+            t={t}
+            onSelectCategoryNav={handleSelectCategoryNav}
+          />
+        </Suspense>
+      </div>
 
-      <FloatingWhatsApp lang={lang} />
+      {SITE_CUSTOMIZATION.sections.floatingWhatsApp && (
+        <FloatingWhatsApp lang={lang} />
+      )}
 
-      <PropertyDetailsModal
-        property={selectedProperty}
-        lang={lang}
-        t={t}
-        onClose={() => setSelectedProperty(null)}
-      />
+      {selectedProperty && (
+        <Suspense fallback={null}>
+          <PropertyDetailsModal
+            property={selectedProperty}
+            lang={lang}
+            t={t}
+            onClose={() => setSelectedProperty(null)}
+          />
+        </Suspense>
+      )}
 
-      <SellPropertyModal
-        open={sellModalOpen}
-        lang={lang}
-        onClose={() => setSellModalOpen(false)}
-      />
+      {sellModalOpen && (
+        <Suspense fallback={null}>
+          <SellPropertyModal
+            open={sellModalOpen}
+            lang={lang}
+            onClose={() => setSellModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

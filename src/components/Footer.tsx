@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#102B46] text-white border-t border-white/10">
+    <footer className="bg-[#102B46]/88 text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           <div className="lg:col-span-4 space-y-4">
@@ -55,8 +55,10 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onToggleLang('en')}
-                  className={`px-3 py-1.5 text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                    lang === 'en' ? 'bg-[#C5A46D] text-[#102B46] font-semibold' : 'text-white/80 hover:text-white'
+                  className={`px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                    lang === 'en'
+                      ? 'bg-[#C5A46D] text-[#102B46] font-semibold hover:bg-[#E5CFA6] hover:shadow-[0_6px_16px_rgba(197,164,109,0.35)]'
+                      : 'text-white/80 hover:bg-[#C5A46D]/25 hover:text-white hover:shadow-[0_4px_12px_rgba(197,164,109,0.22)]'
                   }`}
                 >
                   English
@@ -64,8 +66,10 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onToggleLang('gu')}
-                  className={`px-3 py-1.5 text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                    lang === 'gu' ? 'bg-[#C5A46D] text-[#102B46] font-semibold' : 'text-white/80 hover:text-white'
+                  className={`px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                    lang === 'gu'
+                      ? 'bg-[#C5A46D] text-[#102B46] font-semibold hover:bg-[#E5CFA6] hover:shadow-[0_6px_16px_rgba(197,164,109,0.35)]'
+                      : 'text-white/80 hover:bg-[#C5A46D]/25 hover:text-white hover:shadow-[0_4px_12px_rgba(197,164,109,0.22)]'
                   }`}
                 >
                   ગુજરાતી
@@ -185,7 +189,7 @@ export const Footer: React.FC<FooterProps> = ({
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#d3b683] transition-colors duration-200 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-[#C5A46D] text-[#102B46] hover:bg-[#E8D2A6] hover:text-[#0B1E33] hover:shadow-[0_10px_26px_rgba(229,207,166,0.42)] transition-all duration-200 whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp +91 {BUSINESS_CONFIG.primaryPhoneDisplay}</span>
