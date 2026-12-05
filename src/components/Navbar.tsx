@@ -107,45 +107,26 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8 transition-all duration-200 ${
-          scrolled ? 'h-16 md:h-[68px]' : 'h-16 md:h-[76px]'
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 lg:gap-8 transition-all duration-200 ${
+          scrolled ? 'h-[66px] md:h-[74px]' : 'h-[70px] md:h-[86px]'
         }`}
       >
-        {/* Zone 1: Architectural Crest & Single-Line Brand Wordmark */}
+        {/* Zone 1: Architectural Crest Logo & Single-Line Brand Wordmark */}
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, 'home')}
-          className="group inline-flex items-center gap-2.5 sm:gap-3 min-w-0 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A46D]"
+          className="group inline-flex items-center gap-2.5 sm:gap-3.5 min-w-0 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A46D]"
         >
           {SITE_CUSTOMIZATION.showBrandCrest && (
-            <svg
-              viewBox="0 0 32 32"
-              className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-[#C5A46D] transition-transform duration-200 group-hover:scale-105"
-              aria-hidden="true"
-              fill="none"
-            >
-              <rect
-                x="1.5"
-                y="1.5"
-                width="29"
-                height="29"
-                stroke="currentColor"
-                strokeWidth="1.25"
-              />
-              <path
-                d="M9 24V11.5L16 7L23 11.5V24"
-                stroke="currentColor"
-                strokeWidth="1.35"
-              />
-              <path
-                d="M13 24V16.5C13 14.843 14.343 13.5 16 13.5C17.657 13.5 19 14.843 19 16.5V24"
-                stroke="#FFFFFF"
-                strokeOpacity="0.9"
-                strokeWidth="1.25"
-              />
-            </svg>
+            <img
+              src={BUSINESS_CONFIG.images.brandLogo}
+              alt={`${BUSINESS_CONFIG.brandName} Logo`}
+              referrerPolicy="no-referrer"
+              decoding="async"
+              className="w-12 h-12 min-[380px]:w-[52px] min-[380px]:h-[52px] sm:w-[58px] sm:h-[58px] md:w-[66px] md:h-[66px] rounded-full object-cover bg-white border border-[#C5A46D]/80 shadow-[0_4px_16px_rgba(0,0,0,0.35)] shrink-0 transition-transform duration-200 group-hover:scale-105"
+            />
           )}
-          <span className="font-brand text-[13.5px] min-[380px]:text-[15.5px] sm:text-[18px] md:text-[20px] font-bold tracking-[0.14em] sm:tracking-[0.2em] bg-gradient-to-r from-white via-[#F5E6CA] to-[#C5A46D] bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-all duration-200 group-hover:from-[#F5E6CA] group-hover:to-[#E8D2A6] whitespace-nowrap shrink-0">
+          <span className="font-brand text-[13px] min-[380px]:text-[15.5px] sm:text-[18px] md:text-[20px] font-bold tracking-[0.12em] sm:tracking-[0.2em] bg-gradient-to-r from-white via-[#F5E6CA] to-[#C5A46D] bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-all duration-200 group-hover:from-[#F5E6CA] group-hover:to-[#E8D2A6] whitespace-nowrap shrink-0">
             {BUSINESS_CONFIG.brandName}
           </span>
         </a>

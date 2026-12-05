@@ -38,12 +38,24 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           <div className="lg:col-span-4 space-y-4">
-            <h2 className="font-serif text-2xl font-semibold tracking-wide text-white">
-              {BUSINESS_CONFIG.brandName}
-            </h2>
-            <p className="text-sm font-medium text-[#E5CFA6]">
-              {BUSINESS_CONFIG.gujaratiTagline}
-            </p>
+            <div className="flex items-center gap-3.5">
+              <img
+                src={BUSINESS_CONFIG.images.brandLogo}
+                alt={`${BUSINESS_CONFIG.brandName} Logo`}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
+                className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full object-cover bg-white border border-[#C5A46D]/75 shadow-[0_6px_18px_rgba(0,0,0,0.35)] shrink-0"
+              />
+              <div>
+                <h2 className="font-brand text-xl sm:text-2xl font-bold tracking-wider text-white">
+                  {BUSINESS_CONFIG.brandName}
+                </h2>
+                <p className="mt-1 text-sm font-medium text-[#E5CFA6]">
+                  {BUSINESS_CONFIG.gujaratiTagline}
+                </p>
+              </div>
+            </div>
             <p className="text-sm text-white/75 leading-relaxed">{t.footer.tagline}</p>
 
             <div className="pt-2">

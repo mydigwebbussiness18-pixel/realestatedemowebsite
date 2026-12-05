@@ -76,6 +76,7 @@ export const BUSINESS_CONFIG = {
     aerialLandPlots: '/src/assets/images/aerial_land_plots_1796506851623.jpg',
     agriculturalLand: '/src/assets/images/agricultural_investment_land_1796506851764.jpg',
     officePhoto: '/assets/aistudio/image_6361947e.png',
+    brandLogo: '/assets/aistudio/image_eb9a8f70.png',
   },
 } as const;
 

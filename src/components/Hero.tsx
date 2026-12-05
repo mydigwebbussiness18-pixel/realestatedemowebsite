@@ -42,7 +42,7 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   return (
-    <section id="home" className="relative bg-[#102B46]/76 text-white pt-16 md:pt-[76px]">
+    <section id="home" className="relative bg-[#102B46]/76 text-white pt-[70px] md:pt-[86px]">
       {/* Full-width cinematic architectural viewport */}
       <div className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex items-center">
         <div className="absolute inset-0 overflow-hidden">
