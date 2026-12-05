@@ -1,0 +1,8 @@
+{
+  "name": "RAJ REAL ESTATE",
+  "description": "Trusted real estate specialists in Sargasan, Gandhinagar for residential, commercial, and land & plot transactions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
